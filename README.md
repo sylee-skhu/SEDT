@@ -35,18 +35,14 @@ This repository is the official PyTorch implementation of "Empowering Transforme
 - **Aug 21, 2025:** Repository created
 
 ---
-## Reference
-```BibTeX
-TBD
-```
----
-
 ## Contents
 - [Requirements](#requirements)
 - [Data Preparation](#data-preparation)
 - [Pretrained Model](#pretrained-model)
 - [Training](#training)
 - [Testing](#testing)
+- [Profiling](#profiling)
+- [Citation](#citation)
 - [Acknowledgement](#acknowledgement)
 
 ## Requirements
@@ -136,5 +132,21 @@ torchrun --nproc_per_node 1 test.py --config ./config/sedt_t_uhdm_config.yaml
 python profile.py --config ./config/sedt_t_tip_config.yaml
 ```
 
+## Citation
+If you find this work useful in your research, please consider citing:
+```BibTeX
+@inproceedings{hong2026sedt,
+  author    = {Hong, Sungjun and Kwak, Seung Woo and Lee, Sangyun},
+  title     = {Empowering Transformers Spectrally: Towards Comprehensive Pattern Learning for Image Demoir{\'e}ing},
+  booktitle = {ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  pages     = {10227--10231},
+  year      = {2026},
+  publisher = {IEEE},
+  doi       = {10.1109/ICASSP55912.2026.11464712}
+}
+```
+
 ## Acknowledgement
 This work was supported by the Technology development Program(RS2024-00446202) funded by the Ministry of SMEs and Startups(MSS, Korea).
+
+This code is built on [Uformer](https://github.com/ZhendongWang6/Uformer) and [ESDNet (UHDM)](https://github.com/CVMI-Lab/UHDM). SSIM implementations are adapted from [pytorch-msssim](https://github.com/jorge-pessoa/pytorch-msssim) and [matlab_ssim_pytorch_implementation](https://github.com/mayorx/matlab_ssim_pytorch_implementation), and LPIPS is computed with [lpips](https://github.com/richzhang/PerceptualSimilarity). We thank the authors for sharing their code and the TIP-2018, UHDM, FHDMi and AIM (LCDMoire) datasets.
