@@ -35,42 +35,14 @@ This repository is the official PyTorch implementation of "Empowering Transforme
 - **Aug 21, 2025:** Repository created
 
 ---
-## Reference
-If you find this work useful, please cite:
-```BibTeX
-@inproceedings{hong2026sedt,
-  author    = {Hong, Sungjun and Kwak, Seung Woo and Lee, Sangyun},
-  title     = {Empowering Transformers Spectrally: Towards Comprehensive Pattern Learning for Image Demoir{\'e}ing},
-  booktitle = {ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
-  pages     = {10227--10231},
-  year      = {2026},
-  publisher = {IEEE},
-  doi       = {10.1109/ICASSP55912.2026.11464712}
-}
-```
-
-This code builds on the following works. We thank the authors for releasing their code and data.
-
-**Code**
-- [Uformer](https://github.com/ZhendongWang6/Uformer): Z. Wang et al., "Uformer: A General U-Shaped Transformer for Image Restoration," CVPR 2022. The SEDT backbone (LeWin Transformer blocks, LeFF, U-shaped encoder-decoder) is based on Uformer.
-- [ESDNet / UHDM](https://github.com/CVMI-Lab/UHDM): X. Yu et al., "Towards Efficient and Scale-Robust Ultra-High-Definition Image Demoir&eacute;ing," ECCV 2022. The training/evaluation pipeline, per-dataset metric protocols, multi-scale VGG perceptual loss and UHDM download script follow ESDNet.
-- [LPIPS](https://github.com/richzhang/PerceptualSimilarity): R. Zhang et al., "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric," CVPR 2018.
-- [pytorch-msssim](https://github.com/jorge-pessoa/pytorch-msssim) and [matlab_ssim_pytorch_implementation](https://github.com/mayorx/matlab_ssim_pytorch_implementation) for SSIM computation.
-
-**Datasets**
-- TIP-2018: Y. Sun, Y. Yu, W. Wang, "Moir&eacute; Photo Restoration Using Multiresolution Convolutional Neural Networks," IEEE TIP 2018.
-- UHDM: X. Yu et al., ECCV 2022 (see above).
-- FHDMi: B. He et al., "FHDe2Net: Full High Definition Demoireing Network," ECCV 2020 ([code](https://github.com/PKU-IMRE/FHDe2Net)).
-- AIM (LCDMoire): S. Yuan et al., "AIM 2019 Challenge on Image Demoireing: Dataset and Study," ICCVW 2019.
-
----
-
 ## Contents
 - [Requirements](#requirements)
 - [Data Preparation](#data-preparation)
 - [Pretrained Model](#pretrained-model)
 - [Training](#training)
 - [Testing](#testing)
+- [Profiling](#profiling)
+- [Citation](#citation)
 - [Acknowledgement](#acknowledgement)
 
 ## Requirements
@@ -160,5 +132,21 @@ torchrun --nproc_per_node 1 test.py --config ./config/sedt_t_uhdm_config.yaml
 python profile.py --config ./config/sedt_t_tip_config.yaml
 ```
 
+## Citation
+If you find this work useful in your research, please consider citing:
+```BibTeX
+@inproceedings{hong2026sedt,
+  author    = {Hong, Sungjun and Kwak, Seung Woo and Lee, Sangyun},
+  title     = {Empowering Transformers Spectrally: Towards Comprehensive Pattern Learning for Image Demoir{\'e}ing},
+  booktitle = {ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  pages     = {10227--10231},
+  year      = {2026},
+  publisher = {IEEE},
+  doi       = {10.1109/ICASSP55912.2026.11464712}
+}
+```
+
 ## Acknowledgement
 This work was supported by the Technology development Program(RS2024-00446202) funded by the Ministry of SMEs and Startups(MSS, Korea).
+
+This code is built on [Uformer](https://github.com/ZhendongWang6/Uformer) and [ESDNet (UHDM)](https://github.com/CVMI-Lab/UHDM). SSIM implementations are adapted from [pytorch-msssim](https://github.com/jorge-pessoa/pytorch-msssim) and [matlab_ssim_pytorch_implementation](https://github.com/mayorx/matlab_ssim_pytorch_implementation), and LPIPS is computed with [lpips](https://github.com/richzhang/PerceptualSimilarity). We thank the authors for sharing their code and the TIP-2018, UHDM, FHDMi and AIM (LCDMoire) datasets.
