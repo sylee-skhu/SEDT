@@ -1,0 +1,36 @@
+GENERAL:
+  SEED: 123
+  WORKER: 8
+  SAVE_PREFIX: '.runs'
+  EXP_NAME: 'SEDT_B_TIP'
+
+DATA:
+  DATA_TYPE: TIP
+  TRAIN_DATASET: './data_tip/trainData'
+  TEST_DATASET: './data_tip/testData'
+
+MODEL:
+  ARCH: 'SEDT_B'
+
+TRAIN:
+  BATCH_SIZE: 8
+  ACCUM_STEPS: 2
+  AMP: True
+  SAVE_ITER: 500
+  SAVE_EVERY: 10
+  RESUME: ''
+
+LOSS:
+  LAM: 1
+  LAM_P: 1
+
+TEST:
+  CHECKPOINT: '.runs/SEDT_B_TIP/net_checkpoints/checkpoint_latest.tar'
+  SAVE_IMG: False
+
+SOLVER:
+  EPOCHS: 70
+  T_0: 10
+  T_MULT: 1
+  ETA_MIN: 0.000001
+  BASE_LR: 0.0002

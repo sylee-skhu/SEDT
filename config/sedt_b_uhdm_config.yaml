@@ -1,0 +1,40 @@
+GENERAL:
+  SEED: 123
+  WORKER: 8
+  SAVE_PREFIX: '.runs'
+  EXP_NAME: 'SEDT_B_UHDM'
+
+DATA:
+  DATA_TYPE: UHDM
+  TRAIN_DATASET: './data_uhdm/train'
+  TEST_DATASET: './data_uhdm/test'
+  CROP_SIZE: 768
+
+MODEL:
+  ARCH: 'SEDT_B'
+  MODEL_KWARGS:
+    INFER_CHUNK_ROWS: 256
+    INFER_CHUNK_WINDOWS: 4096
+
+TRAIN:
+  BATCH_SIZE: 1
+  ACCUM_STEPS: 1
+  AMP: True
+  SAVE_ITER: 500
+  SAVE_EVERY: 10
+  RESUME: ''
+
+LOSS:
+  LAM: 1
+  LAM_P: 1
+
+TEST:
+  CHECKPOINT: '.runs/SEDT_B_UHDM/net_checkpoints/checkpoint_latest.tar'
+  SAVE_IMG: False
+
+SOLVER:
+  EPOCHS: 150
+  T_0: 50
+  T_MULT: 1
+  ETA_MIN: 0.000001
+  BASE_LR: 0.0002
